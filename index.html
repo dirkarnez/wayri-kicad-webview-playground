@@ -1,0 +1,6 @@
+<div id="workspace" style="height:70dvh;min-height:360px"></div>
+<script type="module">
+  import { WorkspaceViewer } from 'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kivi-viewer.js';
+  const viewer = new WorkspaceViewer('#workspace');
+  await viewer.loadProject('/designs/project.json');
+</script>
