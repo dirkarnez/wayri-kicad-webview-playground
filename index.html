@@ -1,6 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+
 <div id="workspace" style="height:70dvh;min-height:360px"></div>
 <script type="module">
   import { WorkspaceViewer } from 'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kivi-viewer.js';
+  
+const board = `(kicad_pcb (version 20240108) (generator pcbnew)
+  (general (thickness 1.6)) (paper "A4")
+  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (44 "Edge.Cuts" user))
+  (gr_rect (start 10 20) (end 40 50) (stroke (width 0.1) (type default)) (fill none) (layer "Edge.Cuts") (uuid "edge")))`;
+  
   const viewer = new WorkspaceViewer('#workspace');
-  await viewer.loadProject('/designs/project.json');
+  await viewer.loadSource(board);
 </script>
+</body>
+</html>
+
+
